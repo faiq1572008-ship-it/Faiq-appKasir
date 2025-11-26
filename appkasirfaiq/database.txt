@@ -1,0 +1,31 @@
+CREATE TABLE pelanggan (
+    PelangganID INT AUTO_INCREMENT PRIMARY KEY,
+    NamaPelanggan VARCHAR(255),
+    Alamat TEXT,
+    NomorTelepon VARCHAR(15)
+);
+
+CREATE TABLE produk (
+    ProdukID INT AUTO_INCREMENT PRIMARY KEY,
+    NamaProduk VARCHAR(255),
+    Harga DECIMAL(10,2),
+    Stok INT
+);
+
+CREATE TABLE penjualan (
+    PenjualanID INT AUTO_INCREMENT PRIMARY KEY,
+    TanggalPenjualan DATE,
+    TotalHarga DECIMAL(10,2),
+    PelangganID INT,
+    FOREIGN KEY (PelangganID) REFERENCES pelanggan(PelangganID)
+);
+
+CREATE TABLE detailpenjualan (
+    DetailID INT AUTO_INCREMENT PRIMARY KEY,
+    PenjualanID INT,
+    ProdukID INT,
+    JumlahProduk INT,
+    Subtotal DECIMAL(10,2),
+    FOREIGN KEY (PenjualanID) REFERENCES penjualan(PenjualanID),
+    FOREIGN KEY (ProdukID) REFERENCES produk(ProdukID)
+);
